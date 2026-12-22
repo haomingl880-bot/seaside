@@ -57,5 +57,11 @@ async function fetchNTS() {
 fetchNTS();
 setInterval(fetchNTS, 60000);
 </script>
+    <div id="nts-bar" style="position:fixed;bottom:16px;left:16px;font-family:monospace;font-size:12px;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.35);padding:4px 8px;border-radius:4px;display:flex;gap:12px;align-items:center;z-index:99999;user-select:none;">
+  <button onclick="toggleNTS(1)" id="btn1" style="background:none;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:2px 6px;cursor:pointer;">[1] <span id="ch1">...</span></button>
+  <button onclick="toggleNTS(2)" id="btn2" style="background:none;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:2px 6px;cursor:pointer;">[2] <span id="ch2">...</span></button>
+  <button onclick="stopNTS()" style="background:none;border:none;color:inherit;cursor:pointer;opacity:0.6;">[MUTE]</button>
+</div>
+<audio id="nts-audio"></audio>
 </body>
 </html>

@@ -5,63 +5,62 @@
 
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="initial-scale=1; maximum-scale=1; user-scalable=0;"/>
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=0"/>
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="assets/favicon.ico"/>
 
     <script src="https://pixijs.download/v7.0.4/pixi.min.js"></script>
-
     <script defer src="main.js"></script>
 </head>
 <body>
-const ntsAudio = document.getElementById('nts-audio');
-const STREAMS = {
-  1: 'https://stream-relay-geo.ntslive.net/stream',
-  2: 'https://stream-relay-geo.ntslive.net/stream2'
-};
-const ntsAudio = document.getElementById('nts-audio');
-let currentCh = null;
-
-function toggleNTS(ch) {
-  if (currentCh === ch && !ntsAudio.paused) {
-    stopNTS();
-    return;
-  }
-  currentCh = ch;
-  ntsAudio.src = STREAMS[ch];
-  ntsAudio.play();
-  document.getElementById('btn1').style.borderColor = ch === 1 ? '#fff' : 'rgba(255,255,255,0.3)';
-  document.getElementById('btn2').style.borderColor = ch === 2 ? '#fff' : 'rgba(255,255,255,0.3)';
-}
-
-function stopNTS() {
-  ntsAudio.pause();
-  ntsAudio.src = '';
-  currentCh = null;
-  document.getElementById('btn1').style.borderColor = 'rgba(255,255,255,0.3)';
-  document.getElementById('btn2').style.borderColor = 'rgba(255,255,255,0.3)';
-}
-
-async function fetchNTS() {
-  try {
-    const res = await fetch('https://www.nts.live/api/v2/live');
-    const data = await res.json();
-    document.getElementById('ch1').textContent = data.results[0].now.embeds.details.name;
-    document.getElementById('ch2').textContent = data.results[1].now.embeds.details.name;
-  } catch (e) {
-    console.warn('NTS API拉取失败', e);
-  }
-}
-
-fetchNTS();
-setInterval(fetchNTS, 60000);
-</script>
     <div id="nts-bar" style="position:fixed;bottom:16px;left:16px;font-family:monospace;font-size:12px;color:rgba(255,255,255,0.85);background:rgba(0,0,0,0.35);padding:4px 8px;border-radius:4px;display:flex;gap:12px;align-items:center;z-index:99999;user-select:none;">
-  <button onclick="toggleNTS(1)" id="btn1" style="background:none;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:2px 6px;cursor:pointer;">[1] <span id="ch1">...</span></button>
-  <button onclick="toggleNTS(2)" id="btn2" style="background:none;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:2px 6px;cursor:pointer;">[2] <span id="ch2">...</span></button>
-  <button onclick="stopNTS()" style="background:none;border:none;color:inherit;cursor:pointer;opacity:0.6;">[MUTE]</button>
-</div>
-<audio id="nts-audio"></audio>
+      <button onclick="toggleNTS(1)" id="btn1" style="background:none;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:2px 6px;cursor:pointer;">[1] <span id="ch1">...</span></button>
+      <button onclick="toggleNTS(2)" id="btn2" style="background:none;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:2px 6px;cursor:pointer;">[2] <span id="ch2">...</span></button>
+      <button onclick="stopNTS()" style="background:none;border:none;color:inherit;cursor:pointer;opacity:0.6;">[MUTE]</button>
+    </div>
+
+    <script>
+    const STREAMS = {
+      1: 'https://stream-relay-geo.ntslive.net/stream',
+      2: 'https://stream-relay-geo.ntslive.net/stream2'
+    };
+    const ntsAudio = new Audio();
+    let currentCh = null;
+
+    function toggleNTS(ch) {
+      if (currentCh === ch && !ntsAudio.paused) {
+        stopNTS();
+        return;
+      }
+      currentCh = ch;
+      ntsAudio.src = STREAMS[ch];
+      ntsAudio.play();
+      document.getElementById('btn1').style.borderColor = ch === 1 ? '#fff' : 'rgba(255,255,255,0.3)';
+      document.getElementById('btn2').style.borderColor = ch === 2 ? '#fff' : 'rgba(255,255,255,0.3)';
+    }
+
+    function stopNTS() {
+      ntsAudio.pause();
+      ntsAudio.src = '';
+      currentCh = null;
+      document.getElementById('btn1').style.borderColor = 'rgba(255,255,255,0.3)';
+      document.getElementById('btn2').style.borderColor = 'rgba(255,255,255,0.3)';
+    }
+
+    async function fetchNTS() {
+      try {
+        const res = await fetch('https://www.nts.live/api/v2/live');
+        const data = await res.json();
+        document.getElementById('ch1').textContent = data.results[0].now.embeds.details.name;
+        document.getElementById('ch2').textContent = data.results[1].now.embeds.details.name;
+      } catch (e) {
+        console.warn('NTS API拉取失败', e);
+      }
+    }
+
+    fetchNTS();
+    setInterval(fetchNTS, 60000);
+    </script>
 </body>
 </html>
